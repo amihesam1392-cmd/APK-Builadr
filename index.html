@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APK Builder | سازنده اپلیکیشن</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Tahoma,Arial,sans-serif;
+background:#0b1020;
+color:#fff;
+}
+header{
+padding:20px;
+background:#111a30;
+border-bottom:1px solid #273653;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+.logo{font-size:23px;font-weight:bold;color:#8b9cff}
+nav a{color:#cbd5e1;text-decoration:none;margin:0 8px;font-size:13px}
+main{max-width:950px;margin:auto;padding:35px 18px}
+.hero{text-align:center;padding:35px 10px}
+.hero h1{font-size:34px;margin-bottom:12px}
+.hero h1 span{color:#8b9cff}
+.hero p{color:#aab6ca;line-height:2}
+.card{
+background:#151f35;
+border:1px solid #293957;
+border-radius:18px;
+padding:24px;
+margin-top:20px;
+}
+label{display:block;margin:18px 0 9px}
+input,select{
+width:100%;padding:15px;
+border-radius:10px;
+border:1px solid #344563;
+background:#0c1426;
+color:white;font-size:15px;
+}
+button{
+width:100%;padding:16px;margin-top:20px;
+border:0;border-radius:11px;
+background:#687cff;color:white;
+font-size:16px;font-weight:bold;
+}
+button:active{opacity:.8}
+.features{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:15px;margin-top:25px;
+}
+.feature{background:#151f35;padding:20px;border-radius:15px}
+.feature h3{color:#a5b4fc}
+.feature p{color:#aab6ca;line-height:1.8;font-size:14px}
+#message{margin-top:15px;color:#a5b4fc;line-height:1.8}
+footer{text-align:center;color:#8290a8;padding:30px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">APK BUILDER</div>
+<nav>
+<a href="#home">خانه</a>
+<a href="#builder">ساخت برنامه</a>
+<a href="#about">درباره ما</a>
+</nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+<h1>برنامه اندرویدی خودت را <span>بساز!</span></h1>
+<p>ایده‌ات را به یک پروژه اندرویدی تبدیل کن.<br>
+ساده، سریع و بدون نیاز به کامپیوتر.</p>
+</section>
+
+<section class="card" id="builder">
+<h2>ساخت پروژه جدید</h2>
+<label for="appName">نام برنامه</label>
+<input id="appName" placeholder="مثلاً My First App">
+
+<label for="language">زبان برنامه‌نویسی</label>
+<select id="language">
+<option value="Kotlin">Kotlin</option>
+<option value="Java">Java</option>
+</select>
+
+<button onclick="createProject()">ایجاد پروژه</button>
+<div id="message"></div>
+</section>
+
+<section class="features">
+<div class="feature">
+<h3>📱 مخصوص اندروید</h3>
+<p>محیطی برای شروع ساخت اپلیکیشن‌های اندرویدی.</p>
+</div>
+<div class="feature">
+<h3>⚡ محیط ساده</h3>
+<p>رابط کاربری ساده و قابل استفاده با گوشی.</p>
+</div>
+<div class="feature">
+<h3>🛠️ ابزار توسعه</h3>
+<p>آماده برای اتصال به موتور واقعی ساخت APK در آینده.</p>
+</div>
+</section>
+
+<section class="card" id="about">
+<h2>درباره APK Builder</h2>
+<p style="color:#aab6ca;line-height:2">
+هدف ما فراهم کردن بستری ساده برای ساخت پروژه‌های اندرویدی است.
+موتور تولید فایل APK هنوز در حال توسعه است.
+</p>
+</section>
+</main>
+
+<footer>© 2026 APK Builder - تمامی حقوق محفوظ است.</footer>
+
+<script>
+function createProject(){
+const name=document.getElementById("appName").value.trim();
+const language=document.getElementById("language").value;
+const message=document.getElementById("message");
+
+if(!name){
+message.textContent="لطفاً نام برنامه را وارد کن.";
+return;
+}
+
+message.textContent="پروژه «"+name+"» با زبان "+language+
+" ثبت شد. موتور ساخت فایل APK هنوز راه‌اندازی نشده است.";
+}
+</script>
+</body>
+</html>
