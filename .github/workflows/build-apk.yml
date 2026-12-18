@@ -13,24 +13,24 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: دریافت کد پروژه
+      - name: Checkout project
         uses: actions/checkout@v4
 
-      - name: نصب Java 17
-        uses: actions/setup-java@v4
+      - name: Set up Java 17
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: نصب Gradle
+      - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
 
-      - name: ساخت فایل APK
+      - name: Build APK
         run: gradle -p app-template assembleDebug
 
-      - name: ذخیره فایل APK
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: APK-Builder
