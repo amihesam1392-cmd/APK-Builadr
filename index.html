@@ -5,14 +5,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>APK Builder | سازنده اپلیکیشن</title>
+
 <style>
 *{box-sizing:border-box}
+
 body{
 margin:0;
 font-family:Tahoma,Arial,sans-serif;
 background:#0b1020;
 color:#fff;
 }
+
 header{
 padding:20px;
 background:#111a30;
@@ -21,13 +24,43 @@ display:flex;
 justify-content:space-between;
 align-items:center;
 }
-.logo{font-size:23px;font-weight:bold;color:#8b9cff}
-nav a{color:#cbd5e1;text-decoration:none;margin:0 8px;font-size:13px}
-main{max-width:950px;margin:auto;padding:35px 18px}
-.hero{text-align:center;padding:35px 10px}
-.hero h1{font-size:34px;margin-bottom:12px}
+
+.logo{
+font-size:23px;
+font-weight:bold;
+color:#8b9cff;
+}
+
+nav a{
+color:#cbd5e1;
+text-decoration:none;
+margin:0 8px;
+font-size:13px;
+}
+
+main{
+max-width:950px;
+margin:auto;
+padding:35px 18px;
+}
+
+.hero{
+text-align:center;
+padding:35px 10px;
+}
+
+.hero h1{
+font-size:34px;
+margin-bottom:12px;
+}
+
 .hero h1 span{color:#8b9cff}
-.hero p{color:#aab6ca;line-height:2}
+
+.hero p{
+color:#aab6ca;
+line-height:2;
+}
+
 .card{
 background:#151f35;
 border:1px solid #293957;
@@ -35,50 +68,174 @@ border-radius:18px;
 padding:24px;
 margin-top:20px;
 }
-label{display:block;margin:18px 0 9px}
-input,select,textarea{
-width:100%;padding:15px;
+
+label{
+display:block;
+margin:18px 0 9px;
+}
+
+input,select{
+width:100%;
+padding:15px;
 border-radius:10px;
 border:1px solid #344563;
 background:#0c1426;
-color:white;font-size:15px;
-font-family:Tahoma,Arial,sans-serif;
+color:white;
+font-size:15px;
 }
-textarea{
-min-height:120px;
+
+button{
+cursor:pointer;
+}
+
+.create-btn{
+width:100%;
+padding:16px;
+margin-top:20px;
+border:0;
+border-radius:11px;
+background:#687cff;
+color:white;
+font-size:16px;
+font-weight:bold;
+}
+
+.composer{
+margin-top:22px;
+padding:14px;
+border:1px solid #344563;
+border-radius:18px;
+background:#0c1426;
+}
+
+.composer textarea{
+width:100%;
+min-height:110px;
 resize:vertical;
+border:0;
+outline:none;
+background:transparent;
+color:white;
+font-family:Tahoma,Arial,sans-serif;
+font-size:15px;
+line-height:2;
+}
+
+.composer textarea::placeholder{
+color:#8290a8;
+}
+
+.composer-bottom{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+}
+
+.plus-btn{
+width:43px;
+height:43px;
+border:1px solid #445575;
+border-radius:50%;
+background:#192640;
+color:white;
+font-size:25px;
+}
+
+.send-btn{
+padding:12px 23px;
+border:0;
+border-radius:12px;
+background:#687cff;
+color:white;
+font-weight:bold;
+}
+
+#fileInput{display:none}
+
+#preview{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+margin-top:12px;
+}
+
+.preview-item{
+position:relative;
+width:105px;
+height:105px;
+border-radius:12px;
+overflow:hidden;
+border:1px solid #344563;
+background:#151f35;
+}
+
+.preview-item img,
+.preview-item video{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.remove-file{
+position:absolute;
+top:4px;
+left:4px;
+width:25px;
+height:25px;
+border:0;
+border-radius:50%;
+background:#d94646;
+color:white;
+font-size:16px;
+}
+
+#message{
+margin-top:15px;
+color:#a5b4fc;
 line-height:1.9;
 }
-button{
-width:100%;padding:16px;margin-top:20px;
-border:0;border-radius:11px;
-background:#687cff;color:white;
-font-size:16px;font-weight:bold;
-}
-button:active{opacity:.8}
+
 .features{
 display:grid;
 grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-gap:15px;margin-top:25px;
+gap:15px;
+margin-top:25px;
 }
-.feature{background:#151f35;padding:20px;border-radius:15px}
+
+.feature{
+background:#151f35;
+padding:20px;
+border-radius:15px;
+}
+
 .feature h3{color:#a5b4fc}
-.feature p{color:#aab6ca;line-height:1.8;font-size:14px}
-#message{margin-top:15px;color:#a5b4fc;line-height:1.8}
-#imagePreview{
-display:none;
-width:100%;
-max-height:260px;
-object-fit:contain;
-margin-top:15px;
-border-radius:12px;
-border:1px solid #344563;
-background:#0c1426;
+
+.feature p{
+color:#aab6ca;
+line-height:1.8;
+font-size:14px;
 }
-footer{text-align:center;color:#8290a8;padding:30px;font-size:13px}
+
+footer{
+text-align:center;
+color:#8290a8;
+padding:30px;
+font-size:13px;
+}
+
+@media(max-width:500px){
+header{padding:15px}
+.logo{font-size:19px}
+nav a{font-size:11px;margin:0 4px}
+.hero h1{font-size:27px}
+.card{padding:17px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
 <div class="logo">APK BUILDER</div>
 <nav>
@@ -89,17 +246,25 @@ footer{text-align:center;color:#8290a8;padding:30px;font-size:13px}
 </header>
 
 <main>
+
 <section class="hero" id="home">
 <h1>برنامه اندرویدی خودت را <span>بساز!</span></h1>
-<p>ایده‌ات را به یک پروژه اندرویدی تبدیل کن.<br>
-ساده، سریع و بدون نیاز به کامپیوتر.</p>
+<p>
+ایده‌ات را به یک پروژه اندرویدی تبدیل کن.<br>
+ساده، سریع و بدون نیاز به کامپیوتر.
+</p>
 </section>
 
 <section class="card" id="builder">
+
 <h2>ساخت پروژه جدید</h2>
 
 <label for="appName">نام برنامه</label>
-<input id="appName" placeholder="مثلاً My First App">
+<input
+id="appName"
+type="text"
+placeholder="مثلاً My First App"
+>
 
 <label for="language">زبان برنامه‌نویسی</label>
 <select id="language">
@@ -107,32 +272,63 @@ footer{text-align:center;color:#8290a8;padding:30px;font-size:13px}
 <option value="Java">Java</option>
 </select>
 
-<label for="description">توضیحات پروژه</label>
-<textarea id="description"
-placeholder="توضیح بده برنامه یا بازی موردنظرت چه امکاناتی داشته باشد..."></textarea>
+<label>توضیحات و فایل‌های پروژه</label>
 
-<label for="appImage">انتخاب عکس برنامه یا بازی</label>
-<input id="appImage" type="file" accept="image/*">
+<div class="composer">
 
-<img id="imagePreview" alt="پیش‌نمایش عکس انتخاب‌شده">
+<textarea
+id="description"
+placeholder="اپلیکیشن خودت رو بساز"
+></textarea>
 
-<button onclick="createProject()">ایجاد پروژه</button>
+<div id="preview"></div>
+
+<div class="composer-bottom">
+
+<label for="fileInput" class="plus-btn"
+style="display:flex;align-items:center;justify-content:center;margin:0;cursor:pointer">
++
+</label>
+
+<input
+id="fileInput"
+type="file"
+accept="image/*,video/*"
+multiple
+>
+
+<button
+class="send-btn"
+type="button"
+onclick="createProject()"
+>
+ارسال
+</button>
+
+</div>
+</div>
+
 <div id="message"></div>
+
 </section>
 
 <section class="features">
+
 <div class="feature">
 <h3>📱 مخصوص اندروید</h3>
 <p>محیطی برای شروع ساخت اپلیکیشن‌های اندرویدی.</p>
 </div>
+
 <div class="feature">
 <h3>⚡ محیط ساده</h3>
 <p>رابط کاربری ساده و قابل استفاده با گوشی.</p>
 </div>
+
 <div class="feature">
 <h3>🛠️ ابزار توسعه</h3>
-<p>آماده برای اتصال به موتور واقعی ساخت APK در آینده.</p>
+<p>آماده برای اتصال به موتور واقعی ساخت APK.</p>
 </div>
+
 </section>
 
 <section class="card" id="about">
@@ -142,41 +338,84 @@ placeholder="توضیح بده برنامه یا بازی موردنظرت چه 
 موتور تولید فایل APK هنوز در حال توسعه است.
 </p>
 </section>
+
 </main>
 
-<footer>© 2026 APK Builder - تمامی حقوق محفوظ است.</footer>
+<footer>
+© 2026 APK Builder - تمامی حقوق محفوظ است.
+</footer>
 
 <script>
-const appImage=document.getElementById("appImage");
-const imagePreview=document.getElementById("imagePreview");
 
-appImage.addEventListener("change",function(){
-const file=this.files[0];
+const fileInput=document.getElementById("fileInput");
+const preview=document.getElementById("preview");
 
-if(!file){
-imagePreview.removeAttribute("src");
-imagePreview.style.display="none";
+let selectedFiles=[];
+
+fileInput.addEventListener("change",function(){
+
+const files=Array.from(this.files);
+
+files.forEach(file=>{
+
+if(!file.type.startsWith("image/") &&
+!file.type.startsWith("video/")){
 return;
 }
 
-if(!file.type.startsWith("image/")){
-alert("لطفاً یک فایل تصویری انتخاب کن.");
-this.value="";
-imagePreview.style.display="none";
-return;
-}
-
-const reader=new FileReader();
-
-reader.onload=function(event){
-imagePreview.src=event.target.result;
-imagePreview.style.display="block";
-};
-
-reader.readAsDataURL(file);
+selectedFiles.push({
+file:file,
+url:URL.createObjectURL(file)
 });
 
+});
+
+renderPreview();
+fileInput.value="";
+
+});
+
+function renderPreview(){
+
+preview.innerHTML="";
+
+selectedFiles.forEach((item,index)=>{
+
+const box=document.createElement("div");
+box.className="preview-item";
+
+let media;
+
+if(item.file.type.startsWith("image/")){
+media=document.createElement("img");
+}else{
+media=document.createElement("video");
+media.controls=true;
+}
+
+media.src=item.url;
+box.appendChild(media);
+
+const remove=document.createElement("button");
+remove.className="remove-file";
+remove.type="button";
+remove.textContent="×";
+
+remove.onclick=function(){
+URL.revokeObjectURL(item.url);
+selectedFiles.splice(index,1);
+renderPreview();
+};
+
+box.appendChild(remove);
+preview.appendChild(box);
+
+});
+
+}
+
 function createProject(){
+
 const name=document.getElementById("appName").value.trim();
 const language=document.getElementById("language").value;
 const description=document.getElementById("description").value.trim();
@@ -187,12 +426,20 @@ message.textContent="لطفاً نام برنامه را وارد کن.";
 return;
 }
 
-message.textContent="پروژه «"+name+"» با زبان "+language+
-" ثبت شد."+
-(description ? " توضیحات پروژه دریافت شد." : "")+
-(appImage.files.length ? " عکس پروژه انتخاب شد." : "")+
-" موتور ساخت فایل APK هنوز راه‌اندازی نشده است.";
+if(!description && selectedFiles.length===0){
+message.textContent="لطفاً توضیحات یا یک عکس یا فیلم اضافه کن.";
+return;
 }
+
+message.textContent=
+"اطلاعات پروژه «"+name+"» دریافت شد. "+
+"زبان برنامه‌نویسی: "+language+
+" | تعداد فایل‌ها: "+selectedFiles.length+
+". اتصال ارسال به موتور ساخت APK هنوز انجام نشده است.";
+
+}
+
 </script>
+
 </body>
 </html>
