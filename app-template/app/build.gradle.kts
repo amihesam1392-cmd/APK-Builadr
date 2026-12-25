@@ -8,6 +8,11 @@ android {
     namespace = "com.apkbuilder.generated"
     compileSdk = 35
 
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
     defaultConfig {
         applicationId = "com.apkbuilder.generated"
         minSdk = 24
@@ -15,4 +20,8 @@ android {
         versionCode = 1
         versionName = "1.0"
     }
+}
+
+kotlin {
+    jvmToolchain(17)
 }
